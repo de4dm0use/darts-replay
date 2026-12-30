@@ -23,6 +23,6 @@ Use a format your browser supports. H.264 in MP4 is a good choice for sharing ac
 
 ## Development
 
-Use Node 22 or newer. Run `npm ci`, `npm run build` and `npm test`. For the end-to-end checks, install Playwright Chromium and WebKit with `npx playwright install --with-deps chromium webkit` and run `npm run test:browser`. The tests serve the site on a temporary local port. Set `TARGET` to a deployed URL ending in a slash to check that deployment.
+Use Node 22 or newer. Run `npm ci`, `npm run build` and `npm test`. For the end-to-end checks, install Playwright Chromium and WebKit with `npx playwright install --with-deps chromium webkit` and run `npm run test:browser`. The tests serve the site on a temporary local port. With FFmpeg and libx264 installed, the tests also generate a portrait MOV that changes frame rate after one second. Set `TARGET` to a deployed URL ending in a slash to check that deployment.
 
 The browser uses the built files in `assets/`. Commit them with changes to the source. Third-party notices and sources are in [licenses.txt](assets/licenses.txt).

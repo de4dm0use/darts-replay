@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/dart.svg">
   <link rel="preload" href="assets/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="assets/app.js"></script>
+  <script type="module" src="assets/app.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -78,8 +78,8 @@
       <div class="row range">
         <button id="loop" title="Loop playback (L)" aria-pressed="false"><i data-icon="Repeat"></i>Loop</button>
         <span class="divider"></span>
-        <button id="in" title="Set loop start at current frame (I)"><i data-icon="SquareSplitHorizontal"></i><span>Set in</span></button>
-        <button id="out" title="Set loop end at current frame (O)"><i data-icon="SquareSplitHorizontal"></i><span>Set out</span></button>
+        <button id="in" title="Set loop start at current frame (I)"><i data-icon="LoopPoint"></i><span>Set in</span></button>
+        <button id="out" title="Set loop end at current frame (O)"><i data-icon="LoopPoint"></i><span>Set out</span></button>
         <button id="reset" aria-label="Clear loop points" title="Clear loop points" hidden><i data-icon="X"></i></button>
         <button id="snapshot" title="Save current frame with drawings (S)"><i data-icon="Camera"></i>Save frame</button>
       </div>
@@ -120,7 +120,7 @@
 </footer>
 <div id="drop" hidden>Drop a video to open it</div>
 <div id="toast" role="status" hidden></div>
-<dialog id="modal"><div class="title"><h2 id="modalTitle"></h2><button aria-label="Close" id="close"><i data-icon="X"></i></button></div><div id="body"></div></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="title"><h2 id="modalTitle"></h2><button aria-label="Close" id="close"><i data-icon="X"></i></button></div><div id="body"></div></dialog>
 <template id="markerForm">
   <form>
     <p id="stamp"></p>

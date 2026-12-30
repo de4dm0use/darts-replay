@@ -1,8 +1,18 @@
 {
   "name": "darts-replay",
-  "version":"1.0.0",
-  "private":true,
-  "type":"module",
-  "scripts":{"build":"node build.mjs","test":"node --test tests/*.test.mjs","test:browser":"node tests/browser.mjs"},
-  "devDependencies":{"@fontsource-variable/inter":"^5.2.8","esbuild":"^0.27.4","lucide":"^1.4.0","mediabunny":"1.66.8","playwright":"1.66.1"}
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "esbuild": "^0.27.4",
+    "lucide": "^1.4.0",
+    "mediabunny": "1.66.8",
+    "playwright": "1.66.1"
+  }
 }
