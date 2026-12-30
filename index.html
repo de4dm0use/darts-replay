@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e1012">
+  <meta name="description" content="Review your darts throws frame by frame, mark key moments and draw on stills. Videos stay on your device.">
+  <title>DartReplay · Darts video analysis</title>
+  <link rel="icon" href="assets/dart.svg">
+  <link rel="preload" href="assets/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1><img src="assets/dart.svg" alt="" width="39" height="36">Dart<span>Replay</span></h1>
+    <div class="row menu">
+      <button id="shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-icon="Keyboard"></i><span>Shortcuts</span></button>
+      <button class="primary" id="open"><i data-icon="Upload"></i>Open video</button>
+      <input type="file" id="file" hidden accept="video/*,.mp4,.mov,.m4v,.webm,.mkv">
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="player" class="panel" aria-label="Video player">
+    <div id="stage">
+      <div id="surface">
+        <video id="video" playsinline muted preload="auto" poster="assets/poster.jpg" disablepictureinpicture></video>
+        <canvas id="drawing" aria-label="Frame annotation layer"></canvas>
+      </div>
+      <div class="overlay top">
+        <div class="chip name" id="clip"><b></b><span>Demo video</span></div>
+        <div class="chip" id="zoom">
+          <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="Minus"></i></button>
+          <button id="factor" title="Reset zoom">1×</button>
+          <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="Plus"></i></button>
+        </div>
+      </div>
+      <div class="overlay bottom">
+        <div class="chip info">
+          <span>Frame <strong id="frame">164</strong><span class="of"> / <span id="total">360</span></span></span>
+          <button id="fps" title="Frame timing">60 fps</button>
+        </div>
+        <button id="expand" class="chip" title="Fullscreen (F)" aria-label="Fullscreen"><i data-icon="Maximize"></i></button>
+      </div>
+      <div id="hint" hidden></div>
+      <div id="loading" hidden>Opening video…</div>
+    </div>
+    <div class="controls">
+      <div class="transport">
+        <div class="readout"><strong id="current">00:02.717</strong><span> / </span><span id="duration">00:06.000</span></div>
+        <div class="buttons row">
+          <button id="start" aria-label="Go to start" title="Go to start (Home)"><i data-icon="SkipBack"></i></button>
+          <button id="prev" aria-label="Previous frame" title="Previous frame (←)"><i data-icon="StepBack"></i></button>
+          <button id="play" class="primary" aria-label="Play" title="Play (Space)"><i data-icon="Play"></i></button>
+          <button id="next" aria-label="Next frame" title="Next frame (→)"><i data-icon="StepForward"></i></button>
+          <button id="end" aria-label="Go to end" title="Go to end (End)"><i data-icon="SkipForward"></i></button>
+        </div>
+        <div class="options row">
+          <button id="audio" aria-label="Unmute" title="Unmute"><i data-icon="VolumeX"></i></button>
+          <label class="speed"><span id="rate">0.5×</span><i data-icon="ChevronDown"></i>
+            <select id="speed" aria-label="Playback speed">
+              <option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option>
+              <option value=".75">0.75×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="timeline" role="slider" aria-label="Video position" tabindex="0" aria-valuemin="1" aria-valuemax="360" aria-valuenow="164">
+        <div id="ruler"></div>
+        <div class="film">
+          <canvas id="strip" width="2304" height="108"></canvas>
+          <div id="maskLeft"></div><div id="maskRight"></div>
+        </div>
+        <div id="pins"></div><div id="head"></div>
+      </div>
+      <div class="row range">
+        <button id="loop" title="Loop playback (L)" aria-pressed="false"><i data-icon="Repeat"></i>Loop</button>
+        <span class="divider"></span>
+        <button id="in" title="Set loop start at current frame (I)"><i data-icon="SquareSplitHorizontal"></i><span>Set in</span></button>
+        <button id="out" title="Set loop end at current frame (O)"><i data-icon="SquareSplitHorizontal"></i><span>Set out</span></button>
+        <button id="reset" aria-label="Clear loop points" title="Clear loop points" hidden><i data-icon="X"></i></button>
+        <button id="snapshot" title="Save current frame with drawings (S)"><i data-icon="Camera"></i>Save frame</button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <section class="panel tools" aria-label="Drawing tools">
+      <div class="title">
+        <h2>Drawing tools</h2>
+        <div class="row">
+          <button id="undo" title="Undo drawing (Ctrl+Z)" aria-label="Undo drawing" disabled><i data-icon="Undo2"></i></button>
+          <button id="clear" title="Clear drawings on this frame" aria-label="Clear frame drawings" disabled><i data-icon="Trash2"></i></button>
+        </div>
+      </div>
+      <div class="tools-grid" id="tools">
+        <button data-tool="pointer" aria-pressed="true"><i data-icon="MousePointer2"></i>Pointer</button>
+        <button data-tool="pen" aria-pressed="false"><i data-icon="Pencil"></i>Pen</button>
+        <button data-tool="line" aria-pressed="false"><i data-icon="Slash"></i>Line</button>
+        <button data-tool="arrow" aria-pressed="false"><i data-icon="MoveUpRight"></i>Arrow</button>
+        <button data-tool="circle" aria-pressed="false"><i data-icon="Circle"></i>Circle</button>
+        <button data-tool="angle" aria-pressed="false"><i data-icon="DraftingCompass"></i>Angle</button>
+      </div>
+      <div class="palette row" id="colors" role="group" aria-label="Drawing color"></div>
+      <label class="width">Thickness<input id="size" type="range" min="1" max="10" value="3"><span id="weight">3 px</span></label>
+    </section>
+    <section class="panel bookmarks" aria-label="Frame markers">
+      <div class="title">
+        <h2>Markers <span id="count">3</span></h2>
+        <button id="add" title="Mark current frame (M)"><i data-icon="Plus"></i>Add marker</button>
+      </div>
+      <div id="markers"></div>
+    </section>
+  </aside>
+</main>
+<footer class="wrap">
+  <span><i data-icon="LockKeyhole"></i>Videos stay on your device</span>
+  <button id="demo" hidden><i data-icon="RotateCcw"></i>Load demo</button>
+</footer>
+<div id="drop" hidden>Drop a video to open it</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"><div class="title"><h2 id="modalTitle"></h2><button aria-label="Close" id="close"><i data-icon="X"></i></button></div><div id="body"></div></dialog>
+<template id="markerForm">
+  <form>
+    <p id="stamp"></p>
+    <label>Marker name<input name="name" type="text" maxlength="56" required autocomplete="off"></label>
+    <label>Notes <span>(optional)</span><textarea name="notes" maxlength="400" placeholder="What did you notice?" rows="3"></textarea></label>
+    <div class="row actions"><button type="button" class="danger" id="delete">Delete</button><button class="primary" type="submit">Save marker</button></div>
+  </form>
+</template>
+<template id="keys">
+  <dl>
+    <dt>Play or pause</dt><dd>Space</dd>
+    <dt>Previous or next frame</dt><dd>← &nbsp; →</dd>
+    <dt>Move 10 frames</dt><dd>Shift + ← / →</dd>
+    <dt>First or last frame</dt><dd>Home / End</dd>
+    <dt>Add marker</dt><dd>M</dd>
+    <dt>Set loop start or end</dt><dd>I / O</dd>
+    <dt>Toggle loop</dt><dd>L</dd>
+    <dt>Save frame</dt><dd>S</dd>
+    <dt>Fullscreen</dt><dd>F</dd>
+    <dt>Undo drawing</dt><dd>Ctrl / ⌘ + Z</dd>
+    <dt>Return to pointer</dt><dd>Esc</dd>
+  </dl>
+</template>
+<noscript>Enable JavaScript to use DartReplay.</noscript>
+</body>
+</html>
